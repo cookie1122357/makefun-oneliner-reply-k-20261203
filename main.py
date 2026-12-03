@@ -25,6 +25,7 @@ def run() -> None:
         f"entry is {len(ENTRY)} characters, but the gate allows only 1-{LIMIT}"
     )
     assert "\n" not in ENTRY, "entry must be a single line"
+    assert ENTRY == ENTRY.strip(), "entry must not start or end with whitespace"
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
